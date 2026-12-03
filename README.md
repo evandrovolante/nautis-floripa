@@ -2,10 +2,15 @@
 
 Web app de turismo náutico de Florianópolis, com Backoffice.
 
+Documento de passagem para a software house: [`docs/PASSAGEM-SOFTWAREHOUSE.md`](docs/PASSAGEM-SOFTWAREHOUSE.md)
+
 ## Estrutura
 - `site/` — o que vai para o ar no Netlify (`index.html`, fotos em `assets/`, ícones e `manifest.webmanifest`).
 - `src/prototipo.html` — protótipo com a barra de navegação de telas (usado nas revisões).
 - `src/teste.html` — versão de teste usada como base do `site/index.html`.
+- `data/seed.json` — todos os dados de exemplo (regiões, locais, ofertas, pedidos...) em JSON.
+- `marca/` — logo e ícones do app.
+- `docs/` — documentação para a equipe de desenvolvimento.
 - `tools/build_prototipo.py` — gera `src/prototipo-completo.html`, que abre direto no navegador.
 
 ## Publicação
