@@ -1,5 +1,5 @@
 {
- "v": 16,
+ "v": 17,
  "banhoData": "13/11/2026",
  "regions": [
   {
@@ -61,7 +61,7 @@
   },
   {
    "id": "passeios",
-   "nome": "Passeios de barco",
+   "nome": "Passeios e roteiros",
    "curto": "Passeios",
    "descricao": "Escunas, barco de linha, golfinhos e roteiros prontos.",
    "icone": "sail",
@@ -72,7 +72,7 @@
   },
   {
    "id": "mergulho",
-   "nome": "Mergulho",
+   "nome": "Mergulho e snorkel",
    "curto": "Mergulho",
    "descricao": "Batismo, snorkel e a Reserva do Arvoredo.",
    "icone": "mask",
@@ -116,8 +116,8 @@
   },
   {
    "id": "gastronomia",
-   "nome": "Onde comer",
-   "curto": "Comer",
+   "nome": "Restaurantes e bares",
+   "curto": "Restaurantes",
    "descricao": "Ostras, frutos do mar e restaurantes à beira d’água.",
    "icone": "fork",
    "img": "g-ribeirao",
@@ -149,7 +149,7 @@
   },
   {
    "id": "esportes",
-   "nome": "Esportes no mar",
+   "nome": "Esportes e aventura",
    "curto": "Esportes",
    "descricao": "Stand up, caiaque, kitesurf e vela.",
    "icone": "kite",
@@ -160,7 +160,7 @@
   },
   {
    "id": "sol",
-   "nome": "Pôr do sol",
+   "nome": "Nascer e pôr do sol",
    "curto": "Pôr do sol",
    "descricao": "Onde ver o sol se pôr na baía ou nascer no mar.",
    "icone": "sunset",

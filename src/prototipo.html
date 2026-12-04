@@ -1155,7 +1155,7 @@ const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):n
 function seed(){
  const t=Date.now(),ago=m=>new Date(t-m*60000).toISOString(),ahead=h=>new Date(t+h*3600000).toISOString();
  const P=o=>Object.assign({banho:'',banhoObs:'',descricao:'',melhorEpoca:'',acesso:'',cuidados:'',dificuldade:'Fácil',duracao:'',fotos:[],destaque:false,status:'publicado',atributos:[]},o);
- return {v:16,banhoData:'13/11/2026',
+ return {v:17,banhoData:'13/11/2026',
  regions:[
   {id:'lagoa',nome:'Leste da Ilha',curto:'Leste',resumo:'Lagoa da Conceição, praias e vilarejos',descricao:'Coração do leste da ilha: lagoa de águas calmas, dunas, a Barra da Lagoa e passeios de barco pelo canal.',img:'reg-lagoa',ordem:1,status:'publicado',updatedAt:ago(4000)},
   {id:'norte',nome:'Norte da Ilha',curto:'Norte',resumo:'Praias, costões e mar aberto',descricao:'Praias de mar calmo, trapiches movimentados e saída das escunas para as ilhas e para a Reserva do Arvoredo.',img:'reg-norte',ordem:2,status:'publicado',updatedAt:ago(3000)},
@@ -1164,16 +1164,16 @@ function seed(){
  ],
  categories:[
   {id:'ilhas',nome:'Praias e ilhas',curto:'Praias',descricao:'Água cristalina, areia branca e ilhas para visitar de barco.',icone:'palm',img:'dest-campeche',ordem:3,status:'publicado',updatedAt:ago(9000)},
-  {id:'passeios',nome:'Passeios de barco',curto:'Passeios',descricao:'Escunas, barco de linha, golfinhos e roteiros prontos.',icone:'sail',img:'hero-passeios',ordem:5,status:'publicado',updatedAt:ago(9000)},
-  {id:'mergulho',nome:'Mergulho',curto:'Mergulho',descricao:'Batismo, snorkel e a Reserva do Arvoredo.',icone:'mask',img:'hero-mergulho',ordem:2,status:'publicado',updatedAt:ago(9000)},
+  {id:'passeios',nome:'Passeios e roteiros',curto:'Passeios',descricao:'Escunas, barco de linha, golfinhos e roteiros prontos.',icone:'sail',img:'hero-passeios',ordem:5,status:'publicado',updatedAt:ago(9000)},
+  {id:'mergulho',nome:'Mergulho e snorkel',curto:'Mergulho',descricao:'Batismo, snorkel e a Reserva do Arvoredo.',icone:'mask',img:'hero-mergulho',ordem:2,status:'publicado',updatedAt:ago(9000)},
   {id:'marinas',nome:'Aluguel de barcos e jet ski',curto:'Barcos e jet ski',descricao:'Barcos, veleiros e jet ski para sair por conta própria, com habilitação.',icone:'anchor',img:'l-lancha2',ordem:6,status:'arquivado',updatedAt:ago(9000)},
   {id:'natureza',nome:'Natureza e história',curto:'Natureza',descricao:'Costões, fortalezas, faróis e biodiversidade.',icone:'leaf',img:'cat-natureza',ordem:8,status:'publicado',updatedAt:ago(9000)},
   {id:'trilhas',nome:'Trilhas e mirantes',curto:'Trilhas',descricao:'Caminhos a pé até praias isoladas e vistas do mar.',icone:'hike',img:'t-lagoinha2',ordem:4,status:'publicado',updatedAt:ago(600)},
-  {id:'gastronomia',nome:'Onde comer',curto:'Comer',descricao:'Ostras, frutos do mar e restaurantes à beira d’água.',icone:'fork',img:'g-ribeirao',ordem:9,status:'publicado',updatedAt:ago(600)},
+  {id:'gastronomia',nome:'Restaurantes e bares',curto:'Restaurantes',descricao:'Ostras, frutos do mar e restaurantes à beira d’água.',icone:'fork',img:'g-ribeirao',ordem:9,status:'publicado',updatedAt:ago(600)},
   {id:'lanchas',nome:'Lanchas e jet ski',curto:'Lanchas',descricao:'Lancha com marinheiro, ou jet ski e barco por conta própria.',icone:'boat',img:'l-lancha3',ordem:1,status:'publicado',updatedAt:ago(600)},
   {id:'apoio',nome:'Marinas e serviços',curto:'Marinas',descricao:'Vagas, rampas, combustível e manutenção para quem tem barco.',icone:'anchor',img:'hero-marinas',ordem:6.5,status:'publicado',updatedAt:ago(600)},
-  {id:'esportes',nome:'Esportes no mar',curto:'Esportes',descricao:'Stand up, caiaque, kitesurf e vela.',icone:'kite',img:'a-kite',ordem:7,status:'publicado',updatedAt:ago(600)},
-  {id:'sol',nome:'Pôr do sol',curto:'Pôr do sol',descricao:'Onde ver o sol se pôr na baía ou nascer no mar.',icone:'sunset',img:'a-pordosol',ordem:10,status:'publicado',updatedAt:ago(600)}
+  {id:'esportes',nome:'Esportes e aventura',curto:'Esportes',descricao:'Stand up, caiaque, kitesurf e vela.',icone:'kite',img:'a-kite',ordem:7,status:'publicado',updatedAt:ago(600)},
+  {id:'sol',nome:'Nascer e pôr do sol',curto:'Pôr do sol',descricao:'Onde ver o sol se pôr na baía ou nascer no mar.',icone:'sunset',img:'a-pordosol',ordem:10,status:'publicado',updatedAt:ago(600)}
  ],
  places:[
   P({id:'trilha-lagoinha',banho:'sem',banhoObs:'Não é monitorada pelo IMA.',nome:'Lagoinha do Leste (praia e trilha)',regiao:'sul',categorias:['ilhas','trilhas','natureza'],resumo:'A trilha mais famosa da ilha leva a uma praia isolada entre morros.',descricao:'Dois caminhos levam à Lagoinha do Leste: pelo Pântano do Sul, mais longo e dentro da mata, ou pelo Matadeiro, mais curto e íngreme pelo costão, com vista do mar aberto. A praia não tem estrutura e fica dentro de um parque municipal.',melhorEpoca:'Primavera e outono; evite o calor do meio-dia',acesso:'Início no Pântano do Sul ou no Matadeiro. Em dias de mar calmo dá para voltar de barco',cuidados:'Leve água e lanterna. Evite com chuva: as pedras ficam escorregadias.',dificuldade:'Moderado',duracao:'1h30 a 2h por trecho',lat:-27.7735,lng:-48.4855,img:'t-lagoinha2',fotos:['t-lagoinha','splash'],destaque:true,atributos:['hike','palm','leaf'],updatedAt:ago(400)}),
