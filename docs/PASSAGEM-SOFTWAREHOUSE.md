@@ -39,10 +39,9 @@ Links:
   - linha "Praias do dia";
   - avisos;
   - na ordem: Destaques (sempre ofertas pagas), "Reserve pelo app" e "O que fazer no mar".
-- **Explorar:** busca, "Perto de mim" e grupos "Compre pelo app", "Para conhecer" e "Para quem navega".
-- **Mapa:**
-  - pins agrupados e regiões desenhadas por cima (Leste, Norte, Sul, Baía Norte);
-  - ao dar zoom, as linhas das regiões somem e ficam só os ícones;
+- **Explorar:** busca, "Perto de mim" e grupos "Compre pelo app" e "Para conhecer".
+- **Mapa** (regiões marcadas só por botões, sem linhas):
+  - pins agrupados e botões das regiões (Leste, Norte, Sul, Baía Norte);
   - abas por região.
 - **Detalhes:** local, atividade, roteiro, embarque, maré e condições.
 - **Compra:** escolha de data e horário, adultos e crianças, dados do comprador, Pix (código copia e cola com QR) ou cartão, confirmação e voucher.
