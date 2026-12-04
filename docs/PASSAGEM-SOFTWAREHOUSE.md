@@ -45,7 +45,8 @@ Links:
   - abas por região.
 - **Detalhes:** local, atividade, roteiro, embarque, maré e condições.
 - **Compra:** escolha de data e horário, adultos e crianças, dados do comprador, Pix (código copia e cola com QR) ou cartão, confirmação e voucher.
-- **Reservas**, **Perfil**, **Privacidade e termos**, **Notificações**, **SOS / emergência**, checklist de segurança e estados sem internet ou com erro.
+- **Reservas**, **Perfil** (favoritos, roteiros, checklist, idioma, configurações, ajuda, privacidade), **Privacidade e termos** (inclui os créditos das fotos), **Notificações**, **SOS / emergência**, checklist de segurança e estados sem internet ou com erro.
+- **Idiomas: português, inglês e espanhol.** O idioma pode ser escolhido na abertura (PT · EN · ES), em Perfil › Idioma e em Configurações. Na primeira visita, ele segue o idioma do celular.
 
 **Backoffice** (abre em `#backoffice`; no celular também):
 
@@ -59,6 +60,14 @@ Links:
 - status em todos os itens (rascunho, agendado, publicado, arquivado), com histórico e pré-visualização.
 
 **Papéis no Backoffice:** `admin` (tudo), `editor` (conteúdo e notificações), `seguranca` (avisos e condições do mar) e `leitor` (só consulta).
+
+### Como funciona a tradução hoje
+
+- O dicionário `TR` (`{en:{...}, es:{...}}`, cerca de 1.200 frases) tem como chave o texto em português, com os números trocados por `#`.
+- Um `MutationObserver` traduz o texto da tela do app no momento em que ela é montada. O Backoffice continua só em português.
+- Datas usam `toLocale*(LOC())`.
+- Nomes próprios (praias, bairros, ruas) não são traduzidos.
+- **Na reescrita, o recomendado é:** usar uma biblioteca de i18n (i18next, next-intl ou similar) para a interface. Para o conteúdo, criar campos por idioma no banco (`nome_en`, `descricao_es` etc.), editáveis no Backoffice. Os textos do dicionário atual podem ser usados como ponto de partida.
 
 ## 4. O que é SIMULADO e precisa ser construído
 
