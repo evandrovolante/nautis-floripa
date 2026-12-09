@@ -159,6 +159,17 @@
    "updatedAt": "2026-12-03T08:54:30.115Z"
   },
   {
+   "id": "aulas",
+   "nome": "Aulas com instrutor",
+   "curto": "Aulas",
+   "descricao": "Aula experimental de kitesurf, vela, stand up e batismo de mergulho, com instrutor e equipamento.",
+   "icone": "people",
+   "img": "a-sup2",
+   "ordem": 7.5,
+   "status": "publicado",
+   "updatedAt": "2026-12-03T08:54:30.115Z"
+  },
+  {
    "id": "sol",
    "nome": "Nascer e pôr do sol",
    "curto": "Pôr do sol",
@@ -362,7 +373,8 @@
    "regiao": "sul",
    "categorias": [
     "ilhas",
-    "mergulho"
+    "mergulho",
+    "aulas"
    ],
    "resumo": "Águas cristalinas, areia branca e rica biodiversidade marinha.",
    "lat": -27.697,
@@ -400,7 +412,8 @@
     "ilhas",
     "sol",
     "esportes",
-    "lanchas"
+    "lanchas",
+    "aulas"
    ],
    "resumo": "Passeios tranquilos pelas águas calmas da lagoa, com belas paisagens.",
    "lat": -27.585,
@@ -498,7 +511,8 @@
    "nome": "Arvoredo",
    "regiao": "norte",
    "categorias": [
-    "mergulho"
+    "mergulho",
+    "aulas"
    ],
    "resumo": "Um dos melhores pontos de mergulho do Brasil, com rica vida marinha.",
    "lat": -27.29,
@@ -564,7 +578,8 @@
     "ilhas",
     "natureza",
     "esportes",
-    "lanchas"
+    "lanchas",
+    "aulas"
    ],
    "resumo": "Praia de águas calmas e o forte de São José da Ponta Grossa.",
    "lat": -27.437,
@@ -631,7 +646,8 @@
     "passeios",
     "gastronomia",
     "natureza",
-    "sol"
+    "sol",
+    "aulas"
    ],
    "resumo": "Vilarejo açoriano com casario histórico e pôr do sol sobre a baía.",
    "lat": -27.507,
@@ -2759,7 +2775,9 @@
    "contato": "(48) 0000-0001",
    "comissao": 15,
    "status": "publicado",
-   "updatedAt": "2026-12-01T16:54:30.115Z"
+   "updatedAt": "2026-12-01T16:54:30.115Z",
+   "atividades": [],
+   "cursos": ""
   },
   {
    "id": "op-sul",
@@ -2769,7 +2787,9 @@
    "contato": "(48) 0000-0002",
    "comissao": 15,
    "status": "publicado",
-   "updatedAt": "2026-12-01T16:54:30.115Z"
+   "updatedAt": "2026-12-01T16:54:30.115Z",
+   "atividades": [],
+   "cursos": ""
   },
   {
    "id": "op-baia",
@@ -2779,7 +2799,9 @@
    "contato": "(48) 0000-0003",
    "comissao": 15,
    "status": "publicado",
-   "updatedAt": "2026-12-01T16:54:30.115Z"
+   "updatedAt": "2026-12-01T16:54:30.115Z",
+   "atividades": [],
+   "cursos": ""
   },
   {
    "id": "op-mergulho",
@@ -2789,7 +2811,9 @@
    "contato": "(48) 0000-0004",
    "comissao": 12,
    "status": "publicado",
-   "updatedAt": "2026-12-01T16:54:30.115Z"
+   "updatedAt": "2026-12-01T16:54:30.115Z",
+   "atividades": [],
+   "cursos": ""
   },
   {
    "id": "op-lanchas",
@@ -2799,7 +2823,9 @@
    "contato": "(48) 0000-0005",
    "comissao": 12,
    "status": "publicado",
-   "updatedAt": "2026-12-01T16:54:30.115Z"
+   "updatedAt": "2026-12-01T16:54:30.115Z",
+   "atividades": [],
+   "cursos": ""
   }
  ],
  "offers": [

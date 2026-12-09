@@ -41,7 +41,7 @@ Links:
   - linha "Praias do dia";
   - avisos;
   - na ordem: Destaques (sempre ofertas pagas), "Reserve pelo app" e "O que fazer no mar".
-- **Explorar:** busca, "Perto de mim" e grupos "Compre pelo app" e "Para conhecer".
+- **Explorar:** busca, "Perto de mim" e grupos "Compre pelo app" e "Para conhecer". O grupo **"Aulas com instrutor"** reúne as aulas experimentais (kitesurf, vela, stand up e batismo de mergulho). A mesma atividade pode aparecer em Esportes ou Mergulho e também em Aulas (`ACT_EXTRA`).
 - **Mapa** (regiões marcadas só por botões, sem linhas):
   - pins agrupados e botões das regiões (Leste, Norte, Sul, Baía Norte);
   - abas por região.
@@ -90,11 +90,11 @@ O arquivo completo, com exemplos, está em `data/seed.json`. Todos os itens edit
 | Coleção | Qtde (exemplo) | Campos principais |
 |---|---|---|
 | regions | 4 | id, nome, curto, resumo, descricao, img, ordem |
-| categories | 11 | id, nome, curto, descricao, icone, img, ordem |
+| categories | 12 | id, nome, curto, descricao, icone, img, ordem |
 | places | 66 | id, nome, regiao, categorias[], resumo, descricao, lat, lng, img, fotos[], acesso, dificuldade, duracao, melhorEpoca, cuidados, atributos, destaque, **banho / banhoObs** (balneabilidade IMA) |
 | activities | 13 | id, nome, curto, icone, img, fotos[], resumo, descricao, duracao, nivel, publico, onde, embarques[], passos, levar, seguranca, melhorEpoca |
 | routes | 9 | id, nome, regiao, periodo, duracao, nivel, img, paradas[{local, nota}] |
-| operators | 5 | id, nome, tipo, cadastur, contato, comissao |
+| operators | 5 | id, nome, tipo, cadastur, contato, comissao, **atividades[]**, **cursos** (escolas náuticas) |
 | offers | 9 | id, tipo (passeio/lancha), nome, atividade, operador, embarque, preco, precoCrianca, precoDia, duracao, horarios, capacidade, inclui, naoInclui, regras, encontro, destaque, img, fotos[] |
 | orders | 10 | id, code, offer, data, hora, ad (adultos), cr (crianças), total, metodo (pix/cartão), status, nome, email, tel, cpf, createdAt, per |
 | embarques | 6 | id, nome, tipo, regiao, lat, lng, horario, destinos, obs |
@@ -112,6 +112,16 @@ Regras de negócio importantes:
   - leva em conta a direção e a força do vento em relação à orientação de cada praia (tabela `FACE`), a chuva prevista e as ondas;
   - praias de baía interna levam penalidade.
 - **A compra fica bloqueada** quando o mar está ruim (`seaBlocked`) ou quando acabam as vagas (`seatsLeft`).
+
+### Escolas náuticas
+
+Escola náutica é um **tipo de parceiro**, não uma categoria de lugar. O turista escolhe "quero aprender kite" e vê, na página da atividade, as escolas que dão essa aula.
+
+- **No Backoffice (Parceiros):** tipo "Escola náutica", campo **Dá aula de** (atividades) e campo **Aulas e cursos oferecidos** (ex.: aula experimental, curso completo, Arrais Amador).
+- **No app:** a página da atividade mostra a seção **"Escolas parceiras"** com as escolas publicadas ligadas a ela (`schoolsFor`). Sem escola cadastrada, a seção não aparece.
+- **Venda:** aula experimental com preço e horário fixos pode virar oferta (`offers`) como os passeios, com a escola como operador. Cursos longos ficam só como informação, com contato direto.
+- **No site:** o mesmo cadastro alimenta o interesse "Aulas com instrutor" e a seção de escolas na página da experiência.
+- **Nenhuma escola real cadastrada ainda.** Cadastrar só escolas confirmadas, com Cadastur.
 
 ## 6. Integrações
 
