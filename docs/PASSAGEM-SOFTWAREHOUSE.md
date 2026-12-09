@@ -1,6 +1,8 @@
 # Nautis Floripa — documento de passagem para a software house
 
-Atualizado em 03/12/2026.
+Atualizado em 08/12/2026.
+
+> **Site comercial:** além do app e do Backoffice, existe o site do Nautis Floripa, no repositório [`evandrovolante/nautis-floripa-site`](https://github.com/evandrovolante/nautis-floripa-site), com documento de passagem próprio. **O servidor que vocês vão construir atende os três: app, site e Backoffice.** Ver a seção 10.
 
 ## 1. O que é
 
@@ -147,3 +149,16 @@ Regras de negócio importantes:
 - Fotos e dados reais dos parceiros. Serão enviados pelo Backoffice.
 - Fotos de licença livre para os lugares gratuitos, hoje com fotos repetidas. Usar o Wikimedia Commons, com crédito.
 - Contas a criar: gateway de pagamento no CNPJ, plano comercial da Open-Meteo e domínio.
+
+## 10. Site comercial: mesmo servidor do app
+
+O site (`evandrovolante/nautis-floripa-site`) apresenta Florianópolis pelo mar por região e por interesse e gera contatos pelo WhatsApp. Ele **não tem servidor próprio**: deve usar o mesmo banco de dados e a mesma API do app e do Backoffice.
+
+- **Um só cadastro.** Lugares, fotos, roteiros, pontos de embarque, parceiros e ofertas são cadastrados uma vez no Backoffice e aparecem no app e no site. Projetem a API pensando nos dois.
+- **Os mesmos códigos.** O site já usa os mesmos ids do app (`regions`, `categories`, `places`, `activities`, `routes`, `embarques`). Hoje lê esse conteúdo do arquivo `js/data.js`, gerado a partir de `data/seed.json` deste repositório. A correspondência campo a campo está na seção 4 do documento do site.
+- **Só o que está publicado.** O site deve ler apenas itens com `status = publicado`, respeitando o agendamento (`publicarEm`), igual ao app.
+- **Os mesmos pedidos.** Quando o pagamento for implementado, uma reserva feita pelo site ou pelo app grava no mesmo pedido, com o mesmo gateway, split, voucher e check-in, e com as mesmas regras de mar ruim (`seaBlocked`) e de vagas (`seatsLeft`).
+- **Fotos.** O mesmo armazenamento com CDN serve app e site. O site usa dois tamanhos: cerca de 1400 px para detalhes e 720 px para cartões.
+- **Acesso público e seguro.** A API de leitura do site é pública e só de leitura. Cadastro e pedidos exigem autenticação.
+- **Lançamento.** O site leva ao app pelo botão "Abrir o app" e por um QR code. Publiquem o site junto com o app, ou depois dele, e só com o app já sem conteúdo de demonstração.
+

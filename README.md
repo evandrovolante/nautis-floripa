@@ -4,6 +4,8 @@ Web app de turismo náutico de Florianópolis, com Backoffice.
 
 Documento de passagem para a software house: [`docs/PASSAGEM-SOFTWAREHOUSE.md`](docs/PASSAGEM-SOFTWAREHOUSE.md)
 
+Site comercial (usa o mesmo servidor do app): [`evandrovolante/nautis-floripa-site`](https://github.com/evandrovolante/nautis-floripa-site)
+
 ## Estrutura
 - `site/` — o que vai para o ar no Netlify (`index.html`, fotos em `assets/`, ícones e `manifest.webmanifest`).
 - `src/prototipo.html` — protótipo com a barra de navegação de telas (usado nas revisões).
