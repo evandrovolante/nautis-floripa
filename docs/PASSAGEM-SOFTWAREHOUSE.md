@@ -94,7 +94,7 @@ O arquivo completo, com exemplos, está em `data/seed.json`. Todos os itens edit
 | places | 66 | id, nome, regiao, categorias[], resumo, descricao, lat, lng, img, fotos[], acesso, dificuldade, duracao, melhorEpoca, cuidados, atributos, destaque, **banho / banhoObs** (balneabilidade IMA) |
 | activities | 13 | id, nome, curto, icone, img, fotos[], resumo, descricao, duracao, nivel, publico, onde, embarques[], passos, levar, seguranca, melhorEpoca |
 | routes | 9 | id, nome, regiao, periodo, duracao, nivel, img, paradas[{local, nota}] |
-| operators | 5 | id, nome, tipo, cadastur, contato, comissao, **atividades[]**, **cursos** (escolas náuticas) |
+| operators | 5 | id, nome, tipo, cadastur, contato, comissao, **atividades[]**, **cursos**, **habilitacao** (escolas náuticas) |
 | offers | 9 | id, tipo (passeio/lancha), nome, atividade, operador, embarque, preco, precoCrianca, precoDia, duracao, horarios, capacidade, inclui, naoInclui, regras, encontro, destaque, img, fotos[] |
 | orders | 10 | id, code, offer, data, hora, ad (adultos), cr (crianças), total, metodo (pix/cartão), status, nome, email, tel, cpf, createdAt, per |
 | embarques | 6 | id, nome, tipo, regiao, lat, lng, horario, destinos, obs |
@@ -121,7 +121,8 @@ Escola náutica é um **tipo de parceiro**, não uma categoria de lugar. O turis
 - **No app:** a página da atividade mostra a seção **"Escolas parceiras"** com as escolas publicadas ligadas a ela (`schoolsFor`). Sem escola cadastrada, a seção não aparece.
 - **Venda:** aula experimental com preço e horário fixos pode virar oferta (`offers`) como os passeios, com a escola como operador. Cursos longos ficam só como informação, com contato direto.
 - **No site:** o mesmo cadastro alimenta o interesse "Aulas com instrutor" e a seção de escolas na página da experiência.
-- **Nenhuma escola real cadastrada ainda.** Cadastrar só escolas confirmadas, com Cadastur.
+- **Habilitação náutica (CHA).** A página "Aulas com instrutor" explica Motonauta, Arrais-Amador, Mestre e Capitão-Amador e como tirar em Florianópolis: aulas práticas em escola cadastrada na Capitania, com mínimo de 6 h para Arrais e 3 h para Motonauta, depois prova escrita na Capitania dos Portos de SC. Tem links para a lista oficial de escolas cadastradas e para o passo a passo da Marinha. O campo **Forma para habilitação náutica** (`habilitacao`) no cadastro da escola faz ela aparecer em "Escolas parceiras que formam para habilitação". Os textos foram conferidos no site da Marinha em dezembro de 2026; revisar quando a NORMAM-211 ou NORMAM-212 mudar.
+- **Nenhuma escola real cadastrada ainda.** Cadastrar só escolas confirmadas, com Cadastur e, para habilitação, cadastradas na Capitania.
 
 ## 6. Integrações
 

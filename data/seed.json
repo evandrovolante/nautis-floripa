@@ -2777,7 +2777,8 @@
    "status": "publicado",
    "updatedAt": "2026-12-01T16:54:30.115Z",
    "atividades": [],
-   "cursos": ""
+   "cursos": "",
+   "habilitacao": ""
   },
   {
    "id": "op-sul",
@@ -2789,7 +2790,8 @@
    "status": "publicado",
    "updatedAt": "2026-12-01T16:54:30.115Z",
    "atividades": [],
-   "cursos": ""
+   "cursos": "",
+   "habilitacao": ""
   },
   {
    "id": "op-baia",
@@ -2801,7 +2803,8 @@
    "status": "publicado",
    "updatedAt": "2026-12-01T16:54:30.115Z",
    "atividades": [],
-   "cursos": ""
+   "cursos": "",
+   "habilitacao": ""
   },
   {
    "id": "op-mergulho",
@@ -2813,7 +2816,8 @@
    "status": "publicado",
    "updatedAt": "2026-12-01T16:54:30.115Z",
    "atividades": [],
-   "cursos": ""
+   "cursos": "",
+   "habilitacao": ""
   },
   {
    "id": "op-lanchas",
@@ -2825,7 +2829,8 @@
    "status": "publicado",
    "updatedAt": "2026-12-01T16:54:30.115Z",
    "atividades": [],
-   "cursos": ""
+   "cursos": "",
+   "habilitacao": ""
   }
  ],
  "offers": [
