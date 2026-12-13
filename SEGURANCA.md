@@ -3,6 +3,7 @@
 Última revisão: 13/12/2026 (Claude). Pendências abertas: **13**.
 
 > Regra deste repositório: a cada tarefa, conferir esta lista. Se algo estiver ⚠️ ou se a mudança criar um item novo (login, pagamento, coleta de dados, analytics, IA, upload), avisar o Evandro no fim da resposta e atualizar este arquivo.
+> **Responsável pelas correções:** time da software house. O Claude confere a lista e avisa o Evandro sobre o que falta, mas só corrige quando o Evandro pedir.
 
 ## Status deste projeto
 
