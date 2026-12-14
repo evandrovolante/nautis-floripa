@@ -1504,10 +1504,10 @@ function temasHtml(compact){const by=id=>pubCats().find(c=>c.id===id);const G=[[
  if(compact)return`<div class="hscroll gscroll">${G.flatMap(g=>g[2]).map(by).filter(Boolean).map(c=>card(c)).join('')}</div>`;
  return`<div class="grid2">${G.map(([t,sub,ids])=>{const cs=ids.map(by).filter(Boolean);if(!cs.length)return'';return`<div class="glbl"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</div>`+cs.map((c,k)=>card(c,cs.length%2===1&&k===cs.length-1)).join('');}).join('')}</div>`;}
 /* ===== Tempo ao vivo: vento agora + ondas no mar aberto, para indicar a praia mais abrigada =====
-   Vento: MET Norway pela API Navega (gratuito, uso comercial permitido, CC BY 4.0: citar "MET Norway"; atualiza a cada 3 h; sem rajada nem chance de chuva para o Brasil).
-   Ondas: Open-Meteo (o MET não cobre o Brasil). Licença: o plano gratuito da Open-Meteo é só para uso não comercial. No lançamento, contratar o plano comercial (API key) ou trocar a fonte das ondas. */
+   Tudo pela API Navega, fontes gratuitas com uso comercial permitido; atualiza a cada 3 h.
+   Vento: MET Norway (CC BY 4.0: citar "MET Norway"; sem rajada nem chance de chuva para o Brasil).
+   Ondas: NOAA WaveWatch III (grade de ~55 km: mar aberto perto de cada região). */
 const LIVE_URL_W='https://api-navegahub.softpar.inf.br/api/weather/floripa';
-const LIVE_URL_M='https://marine-api.open-meteo.com/v1/marine?latitude=-27.38,-27.60,-27.83&longitude=-48.38,-48.37,-48.47&current=wave_height,wave_direction,wave_period&timezone=America%2FSao_Paulo';
 const LIVE_SAMPLE={spd:22,dir:200,gust:34,temp:24,code:1,rain:0,prob:10,wn:.6,wl:1.4,ws:1.7,at:null,sample:true};
 let LIVE=null;
 /* Para onde cada praia "olha" (graus); a = mar aberto, b = baía com cara de praia, i = baía interna (menos indicada para banho): vento soprando de frente pro mar = mar mexido */
@@ -1519,9 +1519,9 @@ function waveAt(L,p){const w=p.regiao==='norte'?L.wn:p.regiao==='lagoa'?L.wl:p.r
 function bestBeaches(L){return pubPlaces().filter(p=>FACE[p.id]&&(p.banho==='propria'||p.banho==='parcial')).map(p=>{const[f,t]=FACE[p.id];const diff=(L.dir-f)*Math.PI/180;
  const on=L.spd*Math.max(0,Math.cos(diff)),side=L.spd*.3*Math.abs(Math.sin(diff)),gust=Math.max(0,(L.gust||L.spd)-L.spd)*.2*Math.max(0,Math.cos(diff));
  const wave=waveAt(L,p)*(t==='a'?15:t==='b'?6:3);const sc=on+side+gust+wave+(t==='i'?20:0)+(p.banho==='parcial'?6:0)-(p.destaque?2:0);return{p,sc,t};}).sort((a,b)=>a.sc-b.sc);}
-async function fetchLive(){try{const[a,m]=await Promise.all([fetch(LIVE_URL_W).then(r=>{if(!r.ok)throw 0;return r.json();}),fetch(LIVE_URL_M).then(r=>r.ok?r.json():null).catch(()=>null)]);
- const w=a.payload;if(!w||w.wind_kmh==null)throw 0;const ms=m?(Array.isArray(m)?m:[m]).map(x=>x&&x.current?x.current.wave_height:null):[];
- LIVE={spd:w.wind_kmh,dir:w.wind_from,gust:null,temp:w.temperature,code:w.weather_code,rain:w.precipitation||0,prob:null,wn:ms[0],wl:ms[1],ws:ms[2],at:new Date(w.fetched_at||Date.now()),sample:false};
+async function fetchLive(){try{const a=await fetch(LIVE_URL_W).then(r=>{if(!r.ok)throw 0;return r.json();});
+ const w=a.payload;if(!w||w.wind_kmh==null)throw 0;
+ LIVE={spd:w.wind_kmh,dir:w.wind_from,gust:null,temp:w.temperature,code:w.weather_code,rain:w.precipitation||0,prob:null,wn:w.waves_north,wl:w.waves_lagoon,ws:w.waves_south,at:new Date(w.fetched_at||Date.now()),sample:false};
  try{if(cur().s==='home')renderApp();}catch(_){}}catch(e){/* sem rede ou bloqueado: segue com os dados de exemplo */}}
 setTimeout(fetchLive,0);setInterval(fetchLive,15*60*1000);
 /* "Hoje no mar": recomendação de praia a partir do vento e das ondas de agora, com os avisos resumidos */
@@ -1530,7 +1530,7 @@ function rainInfo(L){const now=(L.rain||0)>0.1||(L.code!=null&&L.code>=51);if(no
 function seaLine(){const L=LIVE||LIVE_SAMPLE;const best=bestBeaches(L).slice(0,3);const ns=activeNotices().filter(n=>n.nivel!=='info');
  const hh=L.at?String(L.at.getHours()).padStart(2,'0')+':'+String(L.at.getMinutes()).padStart(2,'0'):'';const [rt,rk]=rainInfo(L);
  const src=L.sim?'Vento simulado no protótipo':L.sample?'Dados de exemplo':`Atualizado às ${hh}`;
- return`<div class="sealine">${best.length?`<section class="pdd"><div class="pdd-h"><b>${I.sun}Praias do dia</b><span>vento ${dirName(L.dir)} ${Math.round(L.spd)} km/h · ${rt.toLowerCase()}${L.sim?' · simulado':L.sample?' · exemplo':' · MET Norway / Open-Meteo'}</span></div><div class="pdd-l">${best.map((o,i)=>`<button data-go="local" data-id="${o.p.id}"><i>${i+1}</i><span data-notr>${esc(o.p.nome.replace(/^Praia (da|do|dos|das|de) /,''))}</span></button>`).join('')}</div></section>`:''}${ns.length?`<button class="sl-warn" data-go="${ns.length>1?'avisos':'aviso'}" data-id="${ns[0].id}">${I.warn}<span>${esc(ns[0].titulo)}${ns.length>1?` · +${ns.length-1}`:''}</span>${chevS}</button>`:''}</div>`;}
+ return`<div class="sealine">${best.length?`<section class="pdd"><div class="pdd-h"><b>${I.sun}Praias do dia</b><span>vento ${dirName(L.dir)} ${Math.round(L.spd)} km/h · ${rt.toLowerCase()}${L.sim?' · simulado':L.sample?' · exemplo':' · MET Norway / NOAA'}</span></div><div class="pdd-l">${best.map((o,i)=>`<button data-go="local" data-id="${o.p.id}"><i>${i+1}</i><span data-notr>${esc(o.p.nome.replace(/^Praia (da|do|dos|das|de) /,''))}</span></button>`).join('')}</div></section>`:''}${ns.length?`<button class="sl-warn" data-go="${ns.length>1?'avisos':'aviso'}" data-id="${ns[0].id}">${I.warn}<span>${esc(ns[0].titulo)}${ns.length>1?` · +${ns.length-1}`:''}</span>${chevS}</button>`:''}</div>`;}
 function todaySea(){const L=LIVE||LIVE_SAMPLE;const best=bestBeaches(L);if(!best.length)return alertBar(activeNotices());
  const top=best.slice(0,3),rg=region(top[0].p.regiao),strong=L.spd>=30,calm=L.spd<=12;
  const waveOpen=Math.max(L.wn||0,L.wl||0,L.ws||0);
