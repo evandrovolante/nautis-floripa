@@ -126,7 +126,8 @@ Escola náutica é um **tipo de parceiro**, não uma categoria de lugar. O turis
 
 ## 6. Integrações
 
-- **Open-Meteo:** previsão (`api.open-meteo.com`) e mar (`marine-api.open-meteo.com`), chamadas direto do navegador.
+- **Vento:** MET Norway (gratuito, uso comercial permitido, CC BY 4.0), pela API Navega em `GET /api/weather/floripa` (guarda 3 h, como pedem os termos do MET).
+- **Ondas:** Open-Meteo (`marine-api.open-meteo.com`), direto do navegador. Plano gratuito só para uso não comercial: contratar ou trocar antes do lançamento.
   - ⚠️ O plano gratuito **não permite uso comercial**. É preciso contratar o plano pago ou fazer a chamada pelo servidor com cache.
 - **Balneabilidade IMA-SC** (balneabilidade.ima.sc.gov.br): hoje a atualização é manual (`banhoData`, campo `banho` de cada praia).
   - O ideal é ter um campo no Backoffice para isso, ou importar automaticamente toda semana.
